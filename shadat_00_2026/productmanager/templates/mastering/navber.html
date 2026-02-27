@@ -1,0 +1,10 @@
+<div class="topnav">
+  <a class="active" href="{% url 'home_page' %}">Home</a>
+  {% if request.user.role == 'Admin' %}
+  <a href="{% url 'category_list' %}">Category</a>
+  {% endif %}
+  <a href="{% url 'product_list' %}">Products</a>
+  <a href="{% url 'order_list' %}">Order</a>
+  <a href="{% url 'logout_page' %}">Logout</a> 
+  <a href="#about">About</a>
+</div>  

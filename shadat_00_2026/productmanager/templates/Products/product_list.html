@@ -1,0 +1,75 @@
+{% extends 'mastering/base.html' %}
+{% block body %}
+
+<!DOCTYPE html>
+<html>
+<head>
+
+
+</head>
+<body>
+
+<h1>A Product   Table</h1>
+{% if request.user.role == 'Seller' %}
+  <a href="{% url 'add_product' %}"> Add Product  </a>
+
+{% endif %}
+
+<table>
+  <tr>
+    <th>SL</th>
+    <th>seller   </th>
+    <th>category   </th>
+    <th>Product  name </th>
+    <th>product_description   </th>
+    <th>product_image   </th>
+    <th>price   </th>
+    <th>stock_quantity </th>
+    <th>created_at </th>
+    {% if request.user.role == 'Seller' %}
+    <th>Action</th> 
+    {% endif %}
+  </tr>
+
+  {% for i in product_data %}
+  <tr>
+    <td> {{forloop.counter}} </td> 
+    <td> {{i.seller.full_name}} </td>
+    <td> {{i.category}} </td>
+    <td> {{i.product_name}} </td>
+    <td> {{i.product_description}} </td>
+    <td> 
+      {% if i.product_image %}
+        <img src="{{ i.product_image.url }}" alt="" width="10">
+      {% else %}
+        No Image  
+      {% endif %}  
+    </td>
+    <td> {{i.price}} </td>
+    <td> {{i.stock_quantity}} </td>
+    <td> {{i.created_at}} </td> 
+    {% if request.user.role == "Seller" %}
+    <td>
+        <a href="{% url 'edit_product' i.id %}"> Edit </a> 
+        <a href="{% url 'delete_product' i.id %}"> Delete </a>  
+    </td>
+    
+    {% endif %}
+  </tr>
+  
+  {% endfor %}
+  
+</table>
+
+
+</body>
+</html> 
+
+
+
+
+
+
+{% endblock body %}
+
+ 

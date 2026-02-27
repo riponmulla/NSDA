@@ -1,0 +1,56 @@
+{% extends 'mastering/base.html' %}
+{% block body %}
+
+<h1>An Order Table</h1>
+
+
+
+{% if request.user.role == 'Customer' %}
+<a href="{% url 'add_order' %}">Add Order</a>
+{% endif %}
+
+<table border="1">
+
+<tr>
+    <th>SL</th>
+    <th>Product name</th>
+    <th>Unique price</th>
+    <th>Quantity</th>
+    <th>Total Price</th>
+    <th>Status</th>
+
+    {% if request.user.role != 'Admin' %}
+    <th>Action</th>
+    {% endif %}
+</tr>
+
+{% for i in order_data %}
+<tr>
+
+<td>{{ forloop.counter }}</td>
+<td>{{ i.product.product_name }}</td>
+<td>{{ i.product.price }}</td>
+<td>{{ i.quantity }}</td>
+<td>{{ i.total_price }}</td>
+<td>{{ i.order_status }}</td>
+
+{% if request.user.role != 'Admin' %}
+<td>
+
+    {% if request.user.role == 'Seller' %}
+        <a href="{% url 'order_confirmation' i.id %}">Confirm</a>
+        |
+        <a href="{% url 'order_cancellation' i.id %}">Cancel</a>
+    {% elif request.user.role == 'Customer' %}
+        <a href="{% url 'order_cancellation' i.id %}">Cancel</a>
+    {% endif %}
+
+</td>
+{% endif %}
+
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock body %}  
